@@ -33,7 +33,6 @@ labels: bug
 <!-- Paste output from the failing command and, if relevant:
      - bash scripts/audit.sh
      - bash scripts/dome-check.sh
-     - python3 scripts/pre-spore-verify.py
      Redact any secrets before pasting.
 -->
 

@@ -47,15 +47,17 @@ source .venv/bin/activate
 pnpm lint
 pnpm typecheck
 
-# Skill + dep verification
-python3 scripts/pre-spore-verify.py
+# Test suite
+python -m pytest -q
 
 # Full protocol + security check
 bash scripts/dome-check.sh
 bash scripts/audit.sh
 ```
 
-All five must pass. CI will re-run them on your PR.
+All five must pass. CI re-runs lint, typecheck and the test suite on your PR.
+`dome-check.sh` and `audit.sh` inspect your own machine, so they run locally
+only.
 
 ### 4. Commit message format
 
@@ -78,7 +80,7 @@ In your PR description, confirm:
 
 - [ ] Linked to an issue (if non-trivial)
 - [ ] Branch name follows `<type>/<description>` convention
-- [ ] All local checks pass (`pnpm lint`, `typecheck`, `pre-spore-verify`,
+- [ ] All local checks pass (`pnpm lint`, `typecheck`, `pytest`,
       `dome-check`, `audit`)
 - [ ] New dependencies are justified (no cloud lock-in; prefer local-first)
 - [ ] Docs updated (`README`, `MANUAL`, `INDEX`, or relevant `kb/`)

@@ -21,7 +21,7 @@ Closes #
 - [ ] Branch name follows `<type>/<short-description>`
 - [ ] `pnpm lint` passes
 - [ ] `pnpm typecheck` passes
-- [ ] `python3 scripts/pre-spore-verify.py` passes (27/27)
+- [ ] `python -m pytest -q` passes
 - [ ] `bash scripts/audit.sh` returns green
 - [ ] `bash scripts/dome-check.sh` returns green
 - [ ] Docs updated (`README`, `MANUAL`, `INDEX`, or relevant `kb/`)
